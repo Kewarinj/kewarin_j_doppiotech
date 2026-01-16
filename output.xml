@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.13.2 on darwin)" generated="2026-01-16T17:19:04.029304" rpa="false" schemaversion="5">
+<suite id="s1" name="TC01" source="/Users/kewarin.j/Documents/GitHub/kewarin_j_doppiotech/Testcases/TC01.robot">
+<test id="s1-t1" name="TC01 - Verify Product Name on Lotus Website" line="50">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:04.115588" level="INFO">Opening browser 'gc' to base url 'https://www.lotuss.com/'.</msg>
+<arg>${URL_1}</arg>
+<arg>gc</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-01-16T17:19:04.115402" elapsed="2.120702"/>
+</kw>
+<kw name="Check and Accept Cookie">
+<kw name="Run Keyword And Return Status" owner="BuiltIn">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>//*[@id="onetrust-policy-title"]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-16T17:19:06.239255" elapsed="0.758001"/>
+</kw>
+<msg time="2026-01-16T17:19:06.997360" level="INFO">${policy_is_visible} = True</msg>
+<var>${policy_is_visible}</var>
+<arg>wait until element is visible</arg>
+<arg>//*[@id="onetrust-policy-title"]</arg>
+<doc>Runs the given keyword with given arguments and returns the status as a Boolean value.</doc>
+<status status="PASS" start="2026-01-16T17:19:06.238893" elapsed="0.758485"/>
+</kw>
+<if>
+<branch type="IF" condition="${policy_is_visible} == $True">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:06.997791" level="INFO">Clicking button '//*[@id="onetrust-accept-btn-handler"]'.</msg>
+<arg>//*[@id="onetrust-accept-btn-handler"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:06.997667" elapsed="0.053597"/>
+</kw>
+<status status="PASS" start="2026-01-16T17:19:06.997453" elapsed="0.053867"/>
+</branch>
+<branch type="ELSE">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>Policy Cookie is not visible</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2026-01-16T17:19:07.051436" elapsed="0.000016"/>
+</kw>
+<status status="NOT RUN" start="2026-01-16T17:19:07.051354" elapsed="0.000117"/>
+</branch>
+<status status="PASS" start="2026-01-16T17:19:06.997431" elapsed="0.054056"/>
+</if>
+<status status="PASS" start="2026-01-16T17:19:06.238074" elapsed="0.813450"/>
+</kw>
+<kw name="Check Category">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:07.051875" level="INFO">Clicking button '//*[@id="product-category-header"]'.</msg>
+<arg>//*[@id="product-category-header"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:07.051781" elapsed="4.078027"/>
+</kw>
+<status status="PASS" start="2026-01-16T17:19:07.051644" elapsed="4.078255"/>
+</kw>
+<kw name="Get and Verify Category">
+<for flavor="IN RANGE">
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.130739" level="INFO">${i_str} = 0</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.130617" elapsed="0.000143"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.130970" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-0"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.130877" elapsed="0.000106"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.188318" level="INFO">${category_name} = โปรเด็ก ผู้ใหญ่ และสัตว์เลี้ยง</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.131039" elapsed="0.057317"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.251179" level="INFO">Element '//*[@id="category-level1-menu-link-0"]' contains text 'โปรเด็ก ผู้ใหญ่ และสัตว์เลี้ยง'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.188466" elapsed="0.062777"/>
+</kw>
+<var name="${i}">0</var>
+<status status="PASS" start="2026-01-16T17:19:11.130545" elapsed="0.120740"/>
+</iter>
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.251554" level="INFO">${i_str} = 1</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.251442" elapsed="0.000124"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.251692" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-1"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.251612" elapsed="0.000091"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.308053" level="INFO">${category_name} = เนื้อสัตว์</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.251750" elapsed="0.056330"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.341873" level="INFO">Element '//*[@id="category-level1-menu-link-1"]' contains text 'เนื้อสัตว์'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.308181" elapsed="0.033747"/>
+</kw>
+<var name="${i}">1</var>
+<status status="PASS" start="2026-01-16T17:19:11.251376" elapsed="0.090592"/>
+</iter>
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.342197" level="INFO">${i_str} = 2</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.342103" elapsed="0.000105"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.342340" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-2"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.342252" elapsed="0.000099"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.376305" level="INFO">${category_name} = โปรเด็ดประจำสัปดาห์</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.342396" elapsed="0.033934"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.667250" level="INFO">Element '//*[@id="category-level1-menu-link-2"]' contains text 'โปรเด็ดประจำสัปดาห์'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.376426" elapsed="0.290883"/>
+</kw>
+<var name="${i}">2</var>
+<status status="PASS" start="2026-01-16T17:19:11.342045" elapsed="0.325329"/>
+</iter>
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.667667" level="INFO">${i_str} = 3</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.667559" elapsed="0.000120"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.667985" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-3"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.667870" elapsed="0.000126"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.704694" level="INFO">${category_name} = ผักและผลไม้</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.668048" elapsed="0.036681"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.737476" level="INFO">Element '//*[@id="category-level1-menu-link-3"]' contains text 'ผักและผลไม้'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.704841" elapsed="0.032689"/>
+</kw>
+<var name="${i}">3</var>
+<status status="PASS" start="2026-01-16T17:19:11.667465" elapsed="0.070109"/>
+</iter>
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.737893" level="INFO">${i_str} = 4</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.737752" elapsed="0.000154"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.738042" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-4"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.737958" elapsed="0.000096"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.776579" level="INFO">${category_name} = ลดหนักประหยัดจริง</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.738107" elapsed="0.038498"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.808694" level="INFO">Element '//*[@id="category-level1-menu-link-4"]' contains text 'ลดหนักประหยัดจริง'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.776696" elapsed="0.032055"/>
+</kw>
+<var name="${i}">4</var>
+<status status="PASS" start="2026-01-16T17:19:11.737675" elapsed="0.071114"/>
+</iter>
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.809020" level="INFO">${i_str} = 5</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.808926" elapsed="0.000106"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.809151" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-5"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.809075" elapsed="0.000087"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.846102" level="INFO">${category_name} = อาหารแห้งและเครื่องปรุง</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.809212" elapsed="0.036916"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.879721" level="INFO">Element '//*[@id="category-level1-menu-link-5"]' contains text 'อาหารแห้งและเครื่องปรุง'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.846219" elapsed="0.033556"/>
+</kw>
+<var name="${i}">5</var>
+<status status="PASS" start="2026-01-16T17:19:11.808866" elapsed="0.070948"/>
+</iter>
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.880047" level="INFO">${i_str} = 6</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.879951" elapsed="0.000108"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.880182" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-6"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.880104" elapsed="0.000088"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.929894" level="INFO">${category_name} = สินค้าลิขสิทธิ์</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.880238" elapsed="0.049683"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.964634" level="INFO">Element '//*[@id="category-level1-menu-link-6"]' contains text 'สินค้าลิขสิทธิ์'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.930013" elapsed="0.034675"/>
+</kw>
+<var name="${i}">6</var>
+<status status="PASS" start="2026-01-16T17:19:11.879891" elapsed="0.084837"/>
+</iter>
+<iter>
+<kw name="Convert To String" owner="BuiltIn">
+<msg time="2026-01-16T17:19:11.964975" level="INFO">${i_str} = 7</msg>
+<var>${i_str}</var>
+<arg>${i}</arg>
+<doc>Converts the given item to a Unicode string.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.964870" elapsed="0.000117"/>
+</kw>
+<kw name="Replace String" owner="String">
+<msg time="2026-01-16T17:19:11.965109" level="INFO">${category_locator} = //*[@id="category-level1-menu-link-7"]</msg>
+<var>${category_locator}</var>
+<arg>${category}</arg>
+<arg>${index}</arg>
+<arg>${i_str}</arg>
+<doc>Replaces ``search_for`` in the given ``string`` with ``replace_with``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.965031" elapsed="0.000089"/>
+</kw>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:11.992814" level="INFO">${category_name} = น้ำ เครื่องดื่มและผงชงดื่ม</msg>
+<var>${category_name}</var>
+<arg>${category_locator}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.965166" elapsed="0.027673"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:12.016441" level="INFO">Element '//*[@id="category-level1-menu-link-7"]' contains text 'น้ำ เครื่องดื่มและผงชงดื่ม'.</msg>
+<arg>${category_locator}</arg>
+<arg>${category_name}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2026-01-16T17:19:11.992926" elapsed="0.023562"/>
+</kw>
+<var name="${i}">7</var>
+<status status="PASS" start="2026-01-16T17:19:11.964808" elapsed="0.051716"/>
+</iter>
+<var>${i}</var>
+<value>0</value>
+<value>8</value>
+<status status="PASS" start="2026-01-16T17:19:11.130387" elapsed="0.886224"/>
+</for>
+<arg>${categoty}</arg>
+<status status="PASS" start="2026-01-16T17:19:11.130156" elapsed="0.886503"/>
+</kw>
+<kw name="Search product">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:12.017021" level="INFO">Clicking element '//*[@id="search-bar-input"]'.</msg>
+<arg>//*[@id="search-bar-input"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:12.016946" elapsed="0.267664"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:12.284862" level="INFO">Typing text 'Xiaomi' into text field '//*[@id="search-bar-input"]'.</msg>
+<arg>//*[@id="search-bar-input"]</arg>
+<arg>${TextSearch}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:12.284721" elapsed="0.220891"/>
+</kw>
+<kw name="Press Keys" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:12.506011" level="INFO">Sending key(s) ('RETURN',) to //*[@id="search-bar-input"] element.</msg>
+<msg time="2026-01-16T17:19:12.825729" level="INFO">Pressing special key RETURN to element.</msg>
+<msg time="2026-01-16T17:19:12.825850" level="INFO">Releasing special key RETURN.</msg>
+<arg>//*[@id="search-bar-input"]</arg>
+<arg>RETURN</arg>
+<doc>Simulates the user pressing key(s) to an element or on the active browser.</doc>
+<status status="PASS" start="2026-01-16T17:19:12.505737" elapsed="0.677943"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<arg>//*[@id="product-result-title"]</arg>
+<arg>${TextSearch}</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="PASS" start="2026-01-16T17:19:13.183807" elapsed="1.288050"/>
+</kw>
+<arg>Xiaomi</arg>
+<status status="PASS" start="2026-01-16T17:19:12.016784" elapsed="2.455160"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:14.472542" level="INFO">Clicking element '//img[@alt="close"]'.</msg>
+<arg>//img[@alt="close"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:14.472268" elapsed="0.035654"/>
+</kw>
+<kw name="Get Product Name">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:14.517555" level="INFO">${ProductName} = XIAOMI เครื่องฟอกอากาศ รุ่น 4 LITE</msg>
+<var>${ProductName}</var>
+<arg>${Product}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:14.508287" elapsed="0.009294"/>
+</kw>
+<return>
+<value>${ProductName}</value>
+<status status="PASS" start="2026-01-16T17:19:14.517636" elapsed="0.000052"/>
+</return>
+<msg time="2026-01-16T17:19:14.517764" level="INFO">${ProductName_1} = XIAOMI เครื่องฟอกอากาศ รุ่น 4 LITE</msg>
+<var>${ProductName_1}</var>
+<arg>${Product_1}</arg>
+<status status="PASS" start="2026-01-16T17:19:14.508112" elapsed="0.009663"/>
+</kw>
+<kw name="Click Product">
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:14.518215" level="INFO">Clicking element '(//p[contains(text(),"XIAOMI")])[1]'.</msg>
+<arg>${Product}</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:14.518099" elapsed="1.695749"/>
+</kw>
+<arg>${Product_1}</arg>
+<status status="PASS" start="2026-01-16T17:19:14.517877" elapsed="1.696072"/>
+</kw>
+<kw name="Get Product Name">
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-16T17:19:16.225876" level="INFO">${ProductName} = XIAOMI เครื่องฟอกอากาศ รุ่น 4 LITE</msg>
+<var>${ProductName}</var>
+<arg>${Product}</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-16T17:19:16.214456" elapsed="0.011449"/>
+</kw>
+<return>
+<value>${ProductName}</value>
+<status status="PASS" start="2026-01-16T17:19:16.225957" elapsed="0.000041"/>
+</return>
+<msg time="2026-01-16T17:19:16.226078" level="INFO">${ProductName_2} = XIAOMI เครื่องฟอกอากาศ รุ่น 4 LITE</msg>
+<var>${ProductName_2}</var>
+<arg>${Product_2}</arg>
+<status status="PASS" start="2026-01-16T17:19:16.214217" elapsed="0.011875"/>
+</kw>
+<kw name="Verify Product Name">
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${Product_1}</arg>
+<arg>${Product_2}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-01-16T17:19:16.226398" elapsed="0.000105"/>
+</kw>
+<arg>${ProductName_1}</arg>
+<arg>${ProductName_2}</arg>
+<status status="PASS" start="2026-01-16T17:19:16.226224" elapsed="0.000313"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2026-01-16T17:19:16.226611" elapsed="0.121371"/>
+</kw>
+<status status="PASS" start="2026-01-16T17:19:04.114803" elapsed="12.233341"/>
+</test>
+<status status="PASS" start="2026-01-16T17:19:04.029838" elapsed="12.318557"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="TC01" id="s1" pass="1" fail="0" skip="0">TC01</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
