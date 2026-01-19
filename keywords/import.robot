@@ -1,0 +1,20 @@
+*** Settings ***
+Library    SeleniumLibrary
+Library    XML
+Library    String
+
+#Page
+Resource    ${CURDIR}/../keywords/pages/product_page.robot
+Resource    ${CURDIR}/../keywords/pages/home_page.robot
+Resource    ${CURDIR}/common.robot
+
+#Feature
+Resource    ${CURDIR}/../keywords/features/home_feature.robot
+
+#Locators
+Resource    ${CURDIR}/../resources/locators/home_locator.robot
+Resource    ${CURDIR}/../resources/locators/product_locator.robot
+Resource    ${CURDIR}/../resources/locators/common_locator.robot
+
+#Data
+Variables    ${CURDIR}/../resources/data/test_data.yaml
