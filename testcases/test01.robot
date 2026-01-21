@@ -10,5 +10,5 @@ Test01
 Test02
     Open Browser    file:///Users/kewarin.j/Downloads/Cart.html    gc
     # Click Element    //a[//div[text()="Mobile X1"]]    
-    Click Element    //div[text()="Mobile X1"]/following-sibling::a
-    Click Element    //div[text()="Mobile X1"]/preceding-sibling::img
+    Click Element    xpath=//div[text()="Mobile X1"]/following-sibling::a
+    Click Element    xpath=//div[text()="Mobile X1"]/preceding-sibling::img

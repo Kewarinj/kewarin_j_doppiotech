@@ -1,5 +1,6 @@
 *** Variables ***
-${ProductNeed}     id=product-result-title
-${Product_1}    (//p[contains(text(),"XIAOMI")])[1]
-${Product_2}    //h1[contains(text(),"XIAOMI")]
-${ClosePopUpProduct}    //img[@alt="close"]
+&{product_page}    
+...    Product_need=product-result-title
+...    Product_in_product_page=(//p[contains(text(),"XIAOMI")])[1]
+...    Product_in_productdetail_page=//h1[contains(text(),"XIAOMI")]
+...    ClosePopUpProduct=//img[@alt="close"]

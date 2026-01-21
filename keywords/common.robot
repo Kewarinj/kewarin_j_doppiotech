@@ -4,19 +4,19 @@ Resource    ${CURDIR}/../resources/locators/common_locator.robot
 
 *** Keywords ***
 Open lotus website
-    SeleniumLibrary.Open Browser    ${URL}    gc
+    SeleniumLibrary.Open browser    ${common_locator}[url]    gc
 
 Check and accept cookie
-    ${policy_is_visible}=    Run Keyword And Return Status    wait until element is visible    ${Policy_Cookie}
+    ${policy_is_visible}=    builtIn.Run keyword and return status    SeleniumLibrary.Wait until element is visible    ${common_locator}[Policy_cookie]
     IF    ${policy_is_visible} == $True
-        SeleniumLibrary.Click Button    ${btn_AcceptCookie}
+        SeleniumLibrary.Click button    ${common_locator}[btn_AcceptCookie]
     ELSE
-        Log To Console    Policy Cookie is not visible
+        Log to console    Policy Cookie is not visible
     END
 
 Search product
-    [Arguments]    ${TextSearch}
-    SeleniumLibrary.Click Element    ${btn_Search}
-    SeleniumLibrary.Input Text    ${SearchInput}    ${TextSearch}
-    SeleniumLibrary.Press Keys    ${SearchInput}    RETURN
-    RETURN    ${TextSearch}
+    [Arguments]    ${search_txt}
+    SeleniumLibrary.Click element    ${common_locator}[txt_Search]
+    SeleniumLibrary.Input text    ${common_locator}[txt_Search]    ${search_txt}
+    SeleniumLibrary.Press keys    ${common_locator}[txt_Search]    RETURN
+    RETURN    ${search_txt}
