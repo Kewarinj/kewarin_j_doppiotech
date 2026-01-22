@@ -3,8 +3,9 @@ Library    SeleniumLibrary
 Resource    ${CURDIR}/../resources/locators/common_locator.robot
 
 *** Keywords ***
-Open lotus website
-    SeleniumLibrary.Open browser    ${common_locator}[url]    gc
+Open website
+    [Arguments]    ${url}=${url_lotus}    ${browser}=${base_browser}
+    SeleniumLibrary.Open browser    ${url}    ${browser}
 
 Check and accept cookie
     ${policy_is_visible}=    builtIn.Run keyword and return status    SeleniumLibrary.Wait until element is visible    ${common_locator}[Policy_cookie]

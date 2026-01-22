@@ -1,82 +1,143 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.2.2 (Python 3.13.2 on darwin)" generated="2026-01-19T16:52:05.433115" rpa="false" schemaversion="5">
-<suite id="s1" name="Test02" source="/Users/kewarin.j/Documents/GitHub/kewarin_j_doppiotech/testcases/test02.robot">
-<test id="s1-t1" name="TC01 - Verify Fail with Screenshot" line="12">
+<robot generator="Robot 7.4.1 (Python 3.13.2 on darwin)" generated="2026-01-22T17:19:04.624018" rpa="false" schemaversion="5">
+<suite id="s1" name="TC05" source="/Users/kewarin.j/Documents/GitHub/kewarin_j_doppiotech/testcases/TC05.robot">
+<test id="s1-t1" name="TC05 - bitazza" line="11">
+<kw name="Open website" owner="common" type="SETUP">
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-01-19T16:52:05.504581" level="INFO">Opening browser 'gc' to base url 'https://training-platform.doppio-tech.com/'.</msg>
-<arg>https://training-platform.doppio-tech.com/</arg>
-<arg>gc</arg>
+<msg time="2026-01-22T17:19:04.747753" level="INFO">Opening browser 'chrome' to base url 'https://bitazza.co.th/home'.</msg>
+<arg>${url}</arg>
+<arg>${browser}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-01-19T16:52:05.504436" elapsed="1.734715"/>
+<status status="PASS" start="2026-01-22T17:19:04.747636" elapsed="3.567843"/>
+</kw>
+<arg>${url_bitazza}</arg>
+<status status="PASS" start="2026-01-22T17:19:04.747312" elapsed="3.568573"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2026-01-22T17:19:08.317226" elapsed="0.348388"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>dropdown-basic</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-01-22T17:19:08.665784" elapsed="0.016917"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-22T17:19:08.682938" level="INFO">Clicking element 'dropdown-basic'.</msg>
+<arg>dropdown-basic</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-22T17:19:08.682833" elapsed="0.031872"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-22T17:19:08.714973" level="INFO">Clicking element '//div[@class="HeaderNav_DropdownItemWrapper__DBUa6"]//div[text()="ตลาดซื้อขาย"]'.</msg>
+<arg>//div[@class="HeaderNav_DropdownItemWrapper__DBUa6"]//div[text()="ตลาดซื้อขาย"]</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-22T17:19:08.714854" elapsed="1.836266"/>
+</kw>
+<kw name="Wait Until Element Is Enabled" owner="SeleniumLibrary">
+<arg>header_market</arg>
+<doc>Waits until the element ``locator`` is enabled.</doc>
+<status status="PASS" start="2026-01-22T17:19:10.551326" elapsed="0.107967"/>
+</kw>
+<kw name="Click Element" owner="SeleniumLibrary">
+<msg time="2026-01-22T17:19:10.659773" level="INFO">Clicking element 'header_market'.</msg>
+<arg>header_market</arg>
+<doc>Click the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-22T17:19:10.659586" elapsed="0.084582"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>//table[@class="hidden md:table bg-color_semantic_background_color_950 w-full"]</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2026-01-22T17:19:10.744391" elapsed="0.256465"/>
+</kw>
+<kw name="Get WebElements" owner="SeleniumLibrary">
+<msg time="2026-01-22T17:19:11.035798" level="INFO">${row} = [&lt;selenium.webdriver.remote.webelement.WebElement (session="3156a7e4b5cadf40d14a65218d64ce59", element="f.00235ED08030B9191BF2851C08E97164.d.7ED7649666BDF56FCDF91C564AE17CD6.e.93")&gt;, &lt;selenium.webdriv...</msg>
+<var>${row}</var>
+<arg>//table[contains(@class,"table")]//tr</arg>
+<doc>Returns a list of WebElement objects matching the ``locator``.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.001148" elapsed="0.034695"/>
+</kw>
+<kw name="Get Length" owner="BuiltIn">
+<msg time="2026-01-22T17:19:11.036320" level="INFO">Length is 123.</msg>
+<msg time="2026-01-22T17:19:11.036369" level="INFO">${count_row} = 123</msg>
+<var>${count_row}</var>
+<arg>${row}</arg>
+<doc>Returns and logs the length of the given item as an integer.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.036006" elapsed="0.000374"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-01-19T16:52:07.239944" level="INFO">${x} = False</msg>
-<var>${x}</var>
-<arg>2 == 3</arg>
+<msg time="2026-01-22T17:19:11.037017" level="INFO">${count_coins} = 122</msg>
+<var>${count_coins}</var>
+<arg>${count_row}-1</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-01-19T16:52:07.239672" elapsed="0.000292"/>
+<status status="PASS" start="2026-01-22T17:19:11.036588" elapsed="0.000478"/>
 </kw>
-<kw name="Should Be Equal" owner="BuiltIn">
-<msg time="2026-01-19T16:52:07.240159" level="INFO">Argument types are:
-&lt;class 'bool'&gt;
-&lt;class 'str'&gt;</msg>
-<msg time="2026-01-19T16:52:07.240249" level="FAIL">False != 1</msg>
-<arg>${x}</arg>
-<arg>1</arg>
-<doc>Fails if the given objects are unequal.</doc>
-<status status="FAIL" start="2026-01-19T16:52:07.240061" elapsed="0.000295">False != 1</status>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${count_coins}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.037429" elapsed="0.000276"/>
 </kw>
-<kw name="Teardown With Screenshot On Fail" type="TEARDOWN">
-<kw name="Run Keyword If Test Failed" owner="BuiltIn">
-<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
-<msg time="2026-01-19T16:52:07.328737" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-21.png"&gt;&lt;img src="selenium-screenshot-21.png" width="800px"&gt;&lt;/a&gt;</msg>
-<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
-<status status="PASS" start="2026-01-19T16:52:07.240915" elapsed="0.087884"/>
+<kw name="Create List" owner="BuiltIn">
+<msg time="2026-01-22T17:19:11.037901" level="INFO">${table} = []</msg>
+<var>${table}</var>
+<doc>Returns a list containing given items.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.037802" elapsed="0.000115"/>
 </kw>
-<arg>Capture Page Screenshot</arg>
-<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
-<status status="PASS" start="2026-01-19T16:52:07.240823" elapsed="0.088026"/>
+<for flavor="IN">
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-22T17:19:11.053979" level="INFO">${coin_name} = Bitcoin
+BTC/THB</msg>
+<var>${coin_name}</var>
+<arg>//table[contains(@class,"table")]//tr[${coin}]/td[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.038161" elapsed="0.015844"/>
 </kw>
-<kw name="Close Browser" owner="SeleniumLibrary">
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${coin_name}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.054100" elapsed="0.000165"/>
+</kw>
+<var name="${coin}">1</var>
+<status status="PASS" start="2026-01-22T17:19:11.038094" elapsed="0.016201"/>
+</iter>
+<iter>
+<kw name="Get Text" owner="SeleniumLibrary">
+<msg time="2026-01-22T17:19:11.064281" level="INFO">${coin_name} = </msg>
+<var>${coin_name}</var>
+<arg>//table[contains(@class,"table")]//tr[${coin}]/td[1]</arg>
+<doc>Returns the text value of the element identified by ``locator``.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.054424" elapsed="0.009880"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${coin_name}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2026-01-22T17:19:11.064389" elapsed="0.000187"/>
+</kw>
+<var name="${coin}">122</var>
+<status status="PASS" start="2026-01-22T17:19:11.054367" elapsed="0.010242"/>
+</iter>
+<var>${coin}</var>
+<value>1</value>
+<value>${count_coins}</value>
+<status status="PASS" start="2026-01-22T17:19:11.037976" elapsed="0.026664"/>
+</for>
+<kw name="Close Browser" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes the current browser.</doc>
-<status status="PASS" start="2026-01-19T16:52:07.328926" elapsed="0.072983"/>
+<status status="PASS" start="2026-01-22T17:19:11.064801" elapsed="0.092864"/>
 </kw>
-<status status="PASS" start="2026-01-19T16:52:07.240667" elapsed="0.161323"/>
-</kw>
-<status status="FAIL" start="2026-01-19T16:52:05.503933" elapsed="1.898117">False != 1</status>
+<status status="PASS" start="2026-01-22T17:19:04.746973" elapsed="6.410788"/>
 </test>
-<test id="s1-t2" name="TC02 - Verify Pass without Screenshot" line="17">
-<kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-01-19T16:52:07.402539" level="INFO">Opening browser 'gc' to base url 'https://training-platform.doppio-tech.com/'.</msg>
-<arg>https://training-platform.doppio-tech.com/</arg>
-<arg>gc</arg>
-<doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-01-19T16:52:07.402423" elapsed="1.678075"/>
-</kw>
-<kw name="Teardown With Screenshot On Fail" type="TEARDOWN">
-<kw name="Run Keyword If Test Failed" owner="BuiltIn">
-<arg>Capture Page Screenshot</arg>
-<doc>Runs the given keyword with the given arguments, if the test failed.</doc>
-<status status="PASS" start="2026-01-19T16:52:09.081374" elapsed="0.000075"/>
-</kw>
-<kw name="Close Browser" owner="SeleniumLibrary">
-<doc>Closes the current browser.</doc>
-<status status="PASS" start="2026-01-19T16:52:09.081515" elapsed="0.071072"/>
-</kw>
-<status status="PASS" start="2026-01-19T16:52:09.081137" elapsed="0.071537"/>
-</kw>
-<status status="PASS" start="2026-01-19T16:52:07.402223" elapsed="1.750506"/>
-</test>
-<status status="FAIL" start="2026-01-19T16:52:05.433943" elapsed="3.719100"/>
+<status status="PASS" start="2026-01-22T17:19:04.625644" elapsed="6.532407"/>
 </suite>
 <statistics>
 <total>
-<stat pass="1" fail="1" skip="0">All Tests</stat>
+<stat pass="1" fail="0" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat name="Test02" id="s1" pass="1" fail="1" skip="0">Test02</stat>
+<stat name="TC05" id="s1" pass="1" fail="0" skip="0">TC05</stat>
 </suite>
 </statistics>
 <errors>

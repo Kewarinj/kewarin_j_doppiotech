@@ -2,6 +2,7 @@
 Library    SeleniumLibrary
 Library    XML
 Library    String
+Library    Collections
 
 #Page
 Resource    ${CURDIR}/../keywords/pages/product_page.robot
@@ -18,3 +19,6 @@ Resource    ${CURDIR}/../resources/locators/common_locator.robot
 
 #Data
 Variables    ${CURDIR}/../resources/data/test_data.yaml
+
+# Setting
+Variables    ${CURDIR}/../resources/settings/setting.yaml
