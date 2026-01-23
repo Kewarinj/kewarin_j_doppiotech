@@ -21,8 +21,14 @@ TC05 - bitazza
     ${count_coins}    Evaluate    ${count_row}-1
     Log To Console    ${count_coins}
     ${table}    Create List
-    FOR    ${coin}    IN    1    ${count_coins}
+    FOR    ${coin}    IN RANGE   1  ${count_coins}
         ${coin_name}    Get Text    //table[contains(@class,"table")]//tr[${coin}]/td[1]
-        Log To Console    ${coin_name}
+        # ${coin_name}=    Replace String    ${coin_name}    \n    ${SPACE}
+        # ${coin_name}=    Replace String    ${coin_name}    /THB    ${EMPTY}
+        Append To List    ${table}    ${coin_name}
     END
-    
+    FOR    ${coin}    IN    @{TC05_coin}
+        List Should Contain Value    ${coin_name}    ${coin}
+        Log To Console    ${coin}
+    END
+    Log To Console    ${table}
