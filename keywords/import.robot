@@ -1,3 +1,5 @@
+*** Variables ***
+${LANG}    th
 *** Settings ***
 Library    SeleniumLibrary
 Library    XML
@@ -22,3 +24,4 @@ Variables    ${CURDIR}/../resources/data/test_data.yaml
 
 # Setting
 Variables    ${CURDIR}/../resources/settings/setting.yaml
+Variables    ${CURDIR}/../resources/settings/setting_${LANG}.yaml
