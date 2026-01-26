@@ -15,12 +15,11 @@ Verify cryto's name and price
         ${price}=    Replace String    ${price}    ,    ${EMPTY}
         Append To List    ${table}    ${price}
         IF    '${coin_name}' == '${cryto_name}'
-            Log To Console    ${coin_name}
             ${price_num}    Convert To Number    ${price}
             IF    ${price_num} >= ${cryto_price}
-                Log To Console   Test Case is Pessed (Price of Ethereum more than or equal ${cryto_price})
+                Log   Test Case is Passed (Price of Ethereum more than or equal ${cryto_price})
             ELSE
-                Log To Console   Test Case is Failed (Price of Ethereum less than ${cryto_price})
+                Log   Test Case is Failed (Price of Ethereum less than ${cryto_price})
             END
         END
     END
