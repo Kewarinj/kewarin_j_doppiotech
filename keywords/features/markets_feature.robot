@@ -1,32 +1,31 @@
 *** Keywords ***
-Verify cryto's name and price
+Get all cryto's name and verify cryto's price 
     [Arguments]    ${cryto_name}    ${cryto_price}
     ${count_coins}    markets_page.Count cryptocurrency coin
-    ${table}    markets_page.Create cryptocurrency list
+    ${table}    BuiltIn.Create list
     FOR    ${coin}    IN RANGE   1  ${count_coins}
         ${coin_name_locator}    String.Replace string    ${markets_locator.lbl_cryto_name}    ***replace***    ${coin}
-        ${coin_name}    Get Text    ${coin_name_locator}
-        ${coin_name}=    split String    ${coin_name}    \n
-        ${coin_name}=    strip String    ${coin_name}[0]
-        Append To List    ${table}    ${coin_name}
+        ${coin_name}     SeleniumLibrary.Get text    ${coin_name_locator}
+        ${coin_name}=    String.Split string         ${coin_name}    \n
+        ${coin_name}=    String.Strip string         ${coin_name}[0]
+        Collections.Append to list    ${table}       ${coin_name}
         ${coin_price_locator}    String.Replace string    ${markets_locator.lbl_cryto_price}    ***replace***    ${coin}
-        ${price}    Get Text    ${coin_price_locator}
-        ${price}=    Replace String    ${price}    THB    ${EMPTY}
-        ${price}=    Replace String    ${price}    ,    ${EMPTY}
-        Append To List    ${table}    ${price}
+        ${price}    SeleniumLibrary.Get text    ${coin_price_locator}
+        ${price}=    String.Replace string      ${price}    THB    ${EMPTY}
+        ${price}=    String.Replace string      ${price}    ,      ${EMPTY}
         IF    '${coin_name}' == '${cryto_name}'
-            ${price_num}    Convert To Number    ${price}
+            ${price_num}    BuiltIn.Convert to number    ${price}
             IF    ${price_num} >= ${cryto_price}
-                Log   Test Case is Passed (Price of Ethereum more than or equal ${cryto_price})
+                Log   Test Case is Passed (Price of ${cryto_name} more than or equal ${cryto_price})
             ELSE
-                Log   Test Case is Failed (Price of Ethereum less than ${cryto_price})
+                Log   Test Case is Failed (Price of ${cryto_name} less than ${cryto_price})
             END
         END
     END
     RETURN    ${table}
 
-Verify crytocerrency name displayed correctly
-    ${table}    markets_feature.Verify cryto's name and price    ${TC05.expected.cryto_name}    ${TC05.expected.cryto_price}
+Verify cryto's name displayed correctly
+    [Arguments]    ${table}
     FOR    ${coin}    IN    @{TC05.expected_coin_name}
-        List Should Contain Value    ${table}    ${coin}
+        Collections.List should contain value    ${table}    ${coin}
     END
