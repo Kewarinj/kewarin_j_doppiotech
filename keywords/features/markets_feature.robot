@@ -1,3 +1,5 @@
+*** Settings ***
+Resource    ${CURDIR}/../import.robot
 *** Keywords ***
 Get all cryto's name and verify cryto's price 
     [Arguments]    ${cryto_name}    ${cryto_price}

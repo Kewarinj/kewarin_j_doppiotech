@@ -1,3 +1,5 @@
+*** Settings ***
+Resource    ${CURDIR}/../import.robot
 *** Keywords ***
 Select markets option
     common.Click element when element is ready         ${home_locator.ddl_markets}

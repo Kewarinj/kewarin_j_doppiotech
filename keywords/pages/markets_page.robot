@@ -1,3 +1,5 @@
+*** Settings ***
+Resource    ${CURDIR}/../import.robot
 *** Keywords ***
 Count cryptocurrency coin
     SeleniumLibrary.Wait until element is enabled        ${markets_locator.lbl_cryto_row}
