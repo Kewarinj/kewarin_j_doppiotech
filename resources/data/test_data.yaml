@@ -1,2 +1,10 @@
-DataProduct:
-  Product_1: Xiaomi
+TC05:
+  expected_coin_name:
+    - Bitcoin
+    - Ethereum
+    - Moo Deng
+    - USD Tether
+  expected:
+    cryto_name: Ethereum
+    cryto_price: 30000
+

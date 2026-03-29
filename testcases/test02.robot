@@ -16,3 +16,5 @@ TC01 - Verify Fail with Screenshot
     
 TC02 - Verify Pass without Screenshot
     Open Browser    https://training-platform.doppio-tech.com/    gc
+    ${x}=    Evaluate    2 == 3
+    Should Be Equal   ${x}    1

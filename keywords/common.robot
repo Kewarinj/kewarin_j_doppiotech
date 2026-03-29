@@ -1,22 +1,24 @@
 *** Settings ***
-Library    SeleniumLibrary
-Resource    ${CURDIR}/../resources/locators/common_locator.robot
+Resource    ${CURDIR}/import.robot
 
 *** Keywords ***
-Open lotus website
-    SeleniumLibrary.Open browser    ${common_locator}[url]    gc
+Open website
+    [Arguments]    ${url}=${url_bitazza}    ${browser}=${base_browser}
+    SeleniumLibrary.Open browser    ${url}    ${browser}
+    SeleniumLibrary.Maximize browser window
 
-Check and accept cookie
-    ${policy_is_visible}=    builtIn.Run keyword and return status    SeleniumLibrary.Wait until element is visible    ${common_locator}[Policy_cookie]
-    IF    ${policy_is_visible} == $True
-        SeleniumLibrary.Click button    ${common_locator}[btn_AcceptCookie]
-    ELSE
-        Log to console    Policy Cookie is not visible
+Change language TH or EN
+    IF    '${LANG}'=='en'
+        Click element when element is ready             ${common_locator.ddl_lang}
+        ${opt_lang_locator}    String.Replace string    ${common_locator.opt_lang}    ***replace***    ${web_lang.opt_lang}
+        Click element when element is ready             ${opt_lang_locator}
+    ELSE IF    '${LANG}'=='th'
+        Click element when element is ready             ${common_locator.ddl_lang}
+        ${opt_lang_locator}    String.Replace string    ${common_locator.opt_lang}    ***replace***    ${web_lang.opt_lang}
+        Click element when element is ready             ${opt_lang_locator}
     END
 
-Search product
-    [Arguments]    ${search_txt}
-    SeleniumLibrary.Click element    ${common_locator}[txt_Search]
-    SeleniumLibrary.Input text    ${common_locator}[txt_Search]    ${search_txt}
-    SeleniumLibrary.Press keys    ${common_locator}[txt_Search]    RETURN
-    RETURN    ${search_txt}
+Click element when element is ready
+    [Arguments]    ${locator}
+    SeleniumLibrary.Wait until element is enabled    ${locator}
+    SeleniumLibrary.Click element                    ${locator}

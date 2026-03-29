@@ -1,3 +1,4 @@
 *** Variables ***
-&{home_locator}    category=category-level1-menu-link-***replace***
-...                btn_category=product-category-header
+&{home_locator}   
+...    ddl_markets=dropdown-basic
+...    opt_markets=xpath=//div[contains(@class,"HeaderNav_DropdownItemWrapper")]//div[text()="***replace***"]

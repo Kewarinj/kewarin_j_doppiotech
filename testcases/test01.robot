@@ -12,3 +12,4 @@ Test02
     # Click Element    //a[//div[text()="Mobile X1"]]    
     Click Element    xpath=//div[text()="Mobile X1"]/following-sibling::a
     Click Element    xpath=//div[text()="Mobile X1"]/preceding-sibling::img
+

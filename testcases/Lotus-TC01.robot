@@ -3,7 +3,9 @@ Resource    ${CURDIR}/../keywords/import.robot
 Test Teardown   close browser
 
 *** Test Cases ***
-TC01 - Verify Product Name on Lotus Website
+TC01 - Verify Product Name on Lotus Website again
+
+    #Hello world
     common.Open lotus website
     common.Check and accept cookie
     home_feature.Verify lotus category  ${home_locator}[category]
